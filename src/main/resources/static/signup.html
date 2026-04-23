@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up — AI DevOps Agent</title>
+    <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>🚀 Create Account</h1>
+        <p class="subtitle">Save your chat history & DevOps configs</p>
+
+        <form id="signupForm">
+            <label>Full Name</label>
+            <input type="text" id="fullName" required minlength="2" maxlength="80">
+
+            <label>Email</label>
+            <input type="email" id="email" required autocomplete="email">
+
+            <label>Password</label>
+            <input type="password" id="password" required minlength="8"
+                   autocomplete="new-password"
+                   placeholder="Min 8 chars, letters + digits">
+
+            <button type="submit" id="submitBtn">Create Account</button>
+            <div id="error" class="error-msg"></div>
+        </form>
+
+        <p class="footer-text">
+            Already have an account? <a href="/login.html">Sign in</a>
+        </p>
+    </div>
+</div>
+
+<script src="/js/auth.js"></script>
+<script>
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const err = document.getElementById('error');
+      err.textContent = '';
+      btn.disabled = true;
+      btn.textContent = 'Creating...';
+      try {
+        await AuthAPI.signup(
+          document.getElementById('fullName').value,
+          document.getElementById('email').value,
+          document.getElementById('password').value
+        );
+        window.location.href = '/';
+      } catch (ex) {
+        err.textContent = ex.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+      }
+    });
+</script>
+</body>
+</html>

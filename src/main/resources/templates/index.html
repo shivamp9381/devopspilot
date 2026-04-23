@@ -9,7 +9,65 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+    <link rel="stylesheet" href="/css/sidebar.css">
+
 </head>
+
+<script src="/js/auth.js"></script>
+<script src="/js/chat.js"></script>
+<script src="/js/sidebar.js"></script>
+<script>
+    /**
+     * Hook sidebar into your existing chat send logic.
+     * Call these from your existing send button handler.
+     */
+
+    // Called when user sends a message — add to your existing send handler:
+    async function onUserMessageSent(userText) {
+      // If no active conversation, create one first
+      if (!window.getCurrentConversationId()) {
+        await Sidebar.newChat();
+      }
+      // Auto-save user message
+      await window.autoSaveMessage(userText, 'user');
+    }
+
+    // Called when AI responds — add after you receive AI response:
+    async function onAssistantMessageReceived(assistantText) {
+      await window.autoSaveMessage(assistantText, 'assistant');
+    }
+
+    // Called when a conversation is loaded from sidebar
+    window.renderChatHistory = function(messages) {
+      const chatWindow = document.getElementById('chatMessages'); // adjust to your ID
+      if (!chatWindow) return;
+      chatWindow.innerHTML = '';
+      messages.forEach(msg => {
+        const div = document.createElement('div');
+        div.className = `message ${msg.role}`;
+        div.textContent = msg.content;
+        chatWindow.appendChild(div);
+      });
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    };
+
+    // Called when a new conversation is created
+    window.onNewConversation = function(conv) {
+      const chatWindow = document.getElementById('chatMessages');
+      if (chatWindow) chatWindow.innerHTML = '';
+      console.log('New conversation:', conv.id);
+    };
+
+    // Called when conversation is deleted
+    window.onConversationDeleted = function(id) {
+      const chatWindow = document.getElementById('chatMessages');
+      if (chatWindow) chatWindow.innerHTML = '';
+    };
+</script>
+
+
+
 <body>
 
 <!-- ═══════════════════════════════════════════
