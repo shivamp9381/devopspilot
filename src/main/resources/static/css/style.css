@@ -1043,3 +1043,369 @@ body.light .method-DELETE { background: #fee2e2; color: #dc2626; border-color: #
   .result-header-right { width: 100%; justify-content: flex-start; }
   .hero { padding-top: 24px; }
 }
+
+
+
+
+
+
+
+
+
+
+/* ═══════════════════════════════════════════════════
+   CHAT HISTORY — append to bottom of style.css
+   Uses existing CSS vars, zero conflicts with app CSS
+═══════════════════════════════════════════════════ */
+
+/* ── History section inside sidebar ── */
+.history-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  min-height: 0;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 6px;
+}
+
+/* ── Auth prompt (signed-out state) ── */
+.history-auth-prompt {
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-auth-text {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.history-auth-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.auth-small-btn {
+  flex: 1;
+  text-align: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  transition: opacity var(--transition);
+}
+
+.auth-small-btn:hover { opacity: 0.88; }
+
+.auth-small-btn--outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-subtle);
+}
+
+.auth-small-btn--outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-glow);
+}
+
+/* ── History list (signed-in state) ── */
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px 6px;
+  /* Thin scrollbar like Claude */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.history-list::-webkit-scrollbar { width: 3px; }
+.history-list::-webkit-scrollbar-track { background: transparent; }
+.history-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+/* ── Date group label ── */
+.history-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 6px 4px;
+}
+
+/* ── Single history item ── */
+.history-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 1px;
+  transition: background var(--transition);
+  group: true;
+}
+
+.history-item:hover {
+  background: var(--bg-3);
+}
+
+.history-item.active {
+  background: var(--primary-glow);
+}
+
+/* Icon */
+.history-item-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+  width: 18px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* Title */
+.history-item-title {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--transition);
+  line-height: 1.3;
+}
+
+.history-item:hover .history-item-title,
+.history-item.active .history-item-title {
+  color: var(--text);
+}
+
+/* Fade-out gradient on right edge (like Claude) */
+.history-item::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  background: linear-gradient(to right, transparent, var(--bg-2));
+  pointer-events: none;
+  border-radius: 0 8px 8px 0;
+  transition: opacity var(--transition);
+}
+
+.history-item:hover::after,
+.history-item.active::after {
+  background: linear-gradient(to right, transparent, var(--bg-3));
+}
+
+.history-item.active::after {
+  background: linear-gradient(to right, transparent, var(--primary-glow));
+}
+
+/* Action buttons — hidden until hover, shown on right */
+.history-item-actions {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--transition);
+  z-index: 2;
+  background: var(--bg-3);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.history-item:hover .history-item-actions {
+  opacity: 1;
+}
+
+.history-action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 5px;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-muted);
+  transition: background var(--transition), color var(--transition);
+}
+
+.history-action-btn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.history-action-btn.delete:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+/* ── Rename input (inline edit) ── */
+.history-item-title[contenteditable="true"] {
+  outline: none;
+  color: var(--text);
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 4px;
+  padding: 1px 4px;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+/* ── Empty / loading states ── */
+.history-empty,
+.history-loading,
+.history-error {
+  padding: 20px 10px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.history-loading::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.history-error { color: #f87171; }
+
+/* ── Sidebar footer user info ── */
+.sidebar-user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-3);
+  margin: 0 6px 8px;
+  min-width: 0;
+}
+
+.user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-email {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.logout-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: color var(--transition), background var(--transition);
+  flex-shrink: 0;
+}
+
+.logout-icon-btn:hover {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.sidebar-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 4px;
+}
+
+/* Override existing sidebar-footer since we replaced its internals */
+.sidebar-footer {
+  padding: 10px 0 6px;
+  border-top: 1px solid var(--border);
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Restore/view banner for loaded history ── */
+.history-restore-banner {
+  background: var(--primary-glow);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  color: #a5b4fc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-restore-banner button {
+  margin-left: auto;
+  background: none;
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  border-radius: 6px;
+  padding: 3px 10px;
+  color: #a5b4fc;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.history-restore-banner button:hover {
+  background: rgba(99, 102, 241, 0.2);
+}
