@@ -538,397 +538,826 @@
 
 
 
+
+
+
+
+
+
+
+
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8" />-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0" />-->
+<!--    <title>DevOpsPilot AI</title>-->
+<!--    <link rel="preconnect" href="https://fonts.googleapis.com" />-->
+<!--    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />-->
+<!--    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />-->
+<!--    <link rel="stylesheet" href="/css/style.css" />-->
+<!--    <link rel="icon" href="/favicon.ico" type="image/x-icon" />-->
+
+
+<!--&lt;!&ndash;        <meta charset="UTF-8" />&ndash;&gt;-->
+<!--&lt;!&ndash;        <meta name="viewport" content="width=device-width, initial-scale=1.0" />&ndash;&gt;-->
+<!--&lt;!&ndash;        <title>DevOpsPilot AI</title>&ndash;&gt;-->
+<!--&lt;!&ndash;        <link rel="preconnect" href="https://fonts.googleapis.com" />&ndash;&gt;-->
+<!--&lt;!&ndash;        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />&ndash;&gt;-->
+<!--&lt;!&ndash;        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />&ndash;&gt;-->
+<!--&lt;!&ndash;        <link rel="stylesheet" href="/css/style.css" />&ndash;&gt;-->
+<!--&lt;!&ndash;        <link rel="icon" href="/favicon.ico" type="image/x-icon">&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <link rel="stylesheet" href="/css/sidebar.css">&ndash;&gt;-->
+
+
+
+<!--</head>-->
+<!--<body>-->
+
+<!--&lt;!&ndash; ═══════════════════════════════════════════-->
+<!--     SIDEBAR  (single sidebar — tools + history)-->
+<!--════════════════════════════════════════════ &ndash;&gt;-->
+<!--<aside class="sidebar" id="sidebar">-->
+
+<!--    &lt;!&ndash; Brand &ndash;&gt;-->
+<!--    <div class="sidebar-header">-->
+<!--        <div class="sidebar-logo">-->
+<!--            <div class="logo-icon">⚙️</div>-->
+<!--            <span class="logo-text">DevOpsPilot</span>-->
+<!--        </div>-->
+<!--        <button class="sidebar-close" id="sidebarClose" onclick="closeSidebar()">✕</button>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; New Analysis &ndash;&gt;-->
+<!--    <button class="new-analysis-btn" onclick="startNewAnalysis()">-->
+<!--        <span class="btn-plus">+</span>-->
+<!--        New Analysis-->
+<!--    </button>-->
+
+<!--    &lt;!&ndash; Tools nav &ndash;&gt;-->
+<!--    <nav class="sidebar-nav">-->
+<!--        <div class="nav-label">Tools</div>-->
+<!--        <a class="nav-item active" data-tab="repo" onclick="switchTab('repo')">-->
+<!--            <span class="nav-icon">🔗</span> GitHub URL-->
+<!--        </a>-->
+<!--        <a class="nav-item" data-tab="upload" onclick="switchTab('upload')">-->
+<!--            <span class="nav-icon">📦</span> Upload ZIP-->
+<!--        </a>-->
+<!--        <a class="nav-item" data-tab="diagram" onclick="switchTab('diagram')">-->
+<!--            <span class="nav-icon">🏗️</span> Architecture-->
+<!--        </a>-->
+<!--        <a class="nav-item" data-tab="apidocs" onclick="switchTab('apidocs')">-->
+<!--            <span class="nav-icon">📄</span> API Docs-->
+<!--        </a>-->
+<!--        <a class="nav-item" data-tab="debug" onclick="switchTab('debug')">-->
+<!--            <span class="nav-icon">🐛</span> Debug Error-->
+<!--        </a>-->
+<!--    </nav>-->
+
+<!--    &lt;!&ndash; ═══ CHAT HISTORY SECTION ═══ &ndash;&gt;-->
+<!--    <div class="history-section">-->
+
+<!--        &lt;!&ndash; Section header &ndash;&gt;-->
+<!--        <div class="history-header">-->
+<!--            <span class="nav-label" style="padding:0;margin:0;">History</span>-->
+
+<!--            &lt;!&ndash; Auth controls — shown based on login state &ndash;&gt;-->
+<!--            <div id="historyAuthControls">-->
+<!--                &lt;!&ndash; Filled by JS &ndash;&gt;-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Auth prompt (logged-out) &ndash;&gt;-->
+<!--        <div id="historyAuthPrompt" class="history-auth-prompt hidden">-->
+<!--            <span class="history-auth-text">Sign in to save history</span>-->
+<!--            <div class="history-auth-btns">-->
+<!--                <a href="/login.html" class="auth-small-btn">Sign in</a>-->
+<!--                <a href="/signup.html" class="auth-small-btn auth-small-btn&#45;&#45;outline">Sign up</a>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Conversation list (logged-in) &ndash;&gt;-->
+<!--        <div id="historyList" class="history-list hidden">-->
+<!--            <div id="historyItems" class="history-items">-->
+<!--                &lt;!&ndash; Rendered by JS &ndash;&gt;-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--    </div>&lt;!&ndash; /history-section &ndash;&gt;-->
+
+<!--    &lt;!&ndash; Sidebar footer &ndash;&gt;-->
+<!--    <div class="sidebar-footer">-->
+<!--        <div id="sidebarUserInfo" class="sidebar-user-info hidden">-->
+<!--            <div class="user-avatar" id="userAvatar">U</div>-->
+<!--            <div class="user-details">-->
+<!--                <div class="user-name" id="sidebarUserName">User</div>-->
+<!--                <div class="user-email" id="sidebarUserEmail"></div>-->
+<!--            </div>-->
+<!--            <button class="logout-icon-btn" id="logoutBtn" title="Sign out" onclick="handleLogout()">⏻</button>-->
+<!--        </div>-->
+
+<!--        <div class="sidebar-footer-bottom">-->
+<!--            <div class="sidebar-footer-text">Built with ❤️ + AI</div>-->
+<!--            <button class="theme-toggle-btn" onclick="toggleTheme()">-->
+<!--                <span id="themeIcon">🌙</span>-->
+<!--            </button>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--</aside>-->
+
+<!--<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>-->
+
+<!--&lt;!&ndash; ═══════════════════════════════════════════-->
+<!--     MAIN CONTENT-->
+<!--════════════════════════════════════════════ &ndash;&gt;-->
+<!--<main class="main" id="main">-->
+
+<!--    &lt;!&ndash; Mobile topbar &ndash;&gt;-->
+<!--    <div class="mobile-topbar">-->
+<!--        <button class="hamburger" onclick="openSidebar()">☰</button>-->
+<!--        <span class="mobile-brand">⚙️ DevOpsPilot AI</span>-->
+<!--        <button class="theme-toggle-btn-mobile" onclick="toggleTheme()">-->
+<!--            <span id="themeIconMobile">🌙</span>-->
+<!--        </button>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; ── HERO ── &ndash;&gt;-->
+<!--    <section class="hero" id="heroSection">-->
+
+<!--        <div class="hero-badge">-->
+<!--            <span class="hero-badge-dot"></span>-->
+<!--            AI-Powered DevOps Automation-->
+<!--        </div>-->
+
+<!--        <h1 class="hero-title">-->
+<!--            Turn any repo into<br/>-->
+<!--            <span class="hero-gradient">production-ready DevOps</span>-->
+<!--        </h1>-->
+
+<!--        <p class="hero-subtitle">-->
+<!--            Generate Dockerfiles, CI/CD pipelines, architecture diagrams,<br class="hide-mobile"/>-->
+<!--            API documentation, security audits and deployment guides — instantly.-->
+<!--        </p>-->
+
+<!--        &lt;!&ndash; INPUT PANEL &ndash;&gt;-->
+<!--        <div class="input-panel" id="inputPanel">-->
+
+<!--            <div class="input-tabs">-->
+<!--                <button class="input-tab active" data-mode="repo"    onclick="setInputMode('repo')">🔗 GitHub URL</button>-->
+<!--                <button class="input-tab"        data-mode="upload"  onclick="setInputMode('upload')">📦 ZIP File</button>-->
+<!--                <button class="input-tab"        data-mode="diagram" onclick="setInputMode('diagram')">🏗️ Architecture</button>-->
+<!--                <button class="input-tab"        data-mode="apidocs" onclick="setInputMode('apidocs')">📄 API Docs</button>-->
+<!--                <button class="input-tab"        data-mode="debug"   onclick="setInputMode('debug')">🐛 Debug</button>-->
+<!--            </div>-->
+
+<!--            <div class="input-mode active" id="mode-repo">-->
+<!--                <form id="repoForm" onsubmit="handleRepoSubmit(event)">-->
+<!--                    <div class="input-row">-->
+<!--                        <input type="text" id="repoUrl" class="main-input"-->
+<!--                               placeholder="https://github.com/username/repository" required />-->
+<!--                        <button type="submit" id="repoBtn" class="submit-btn">-->
+<!--                            <span class="btn-text">Analyze</span>-->
+<!--                            <span class="spinner hidden"></span>-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                </form>-->
+<!--            </div>-->
+
+<!--            <div class="input-mode" id="mode-upload">-->
+<!--                <form id="uploadForm" onsubmit="handleUploadSubmit(event)">-->
+<!--                    <div class="input-row">-->
+<!--                        <label class="file-label" id="fileLabel">-->
+<!--                            <input type="file" id="zipFile" accept=".zip" required onchange="updateFileLabel(this)" />-->
+<!--                            <span class="file-label-text">📁 Choose ZIP file...</span>-->
+<!--                        </label>-->
+<!--                        <button type="submit" id="uploadBtn" class="submit-btn">-->
+<!--                            <span class="btn-text">Analyze</span>-->
+<!--                            <span class="spinner hidden"></span>-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                </form>-->
+<!--            </div>-->
+
+<!--            <div class="input-mode" id="mode-diagram">-->
+<!--                <form id="diagramForm" onsubmit="handleDiagramSubmit(event)">-->
+<!--                    <div class="input-row">-->
+<!--                        <input type="text" id="diagramRepoUrl" class="main-input"-->
+<!--                               placeholder="https://github.com/username/repository" required />-->
+<!--                        <button type="submit" id="diagramBtn" class="submit-btn">-->
+<!--                            <span class="btn-text">Generate</span>-->
+<!--                            <span class="spinner hidden"></span>-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                </form>-->
+<!--            </div>-->
+
+<!--            <div class="input-mode" id="mode-apidocs">-->
+<!--                <form id="apiDocsForm" onsubmit="handleApiDocsSubmit(event)">-->
+<!--                    <div class="input-row">-->
+<!--                        <input type="text" id="apiDocsRepoUrl" class="main-input"-->
+<!--                               placeholder="https://github.com/username/repository" required />-->
+<!--                        <button type="submit" id="apiDocsBtn" class="submit-btn">-->
+<!--                            <span class="btn-text">Generate Docs</span>-->
+<!--                            <span class="spinner hidden"></span>-->
+<!--                        </button>-->
+<!--                    </div>-->
+<!--                </form>-->
+<!--            </div>-->
+
+<!--            <div class="input-mode" id="mode-debug">-->
+<!--                <div class="debug-input-wrap">-->
+<!--          <textarea id="errorText" class="debug-textarea"-->
+<!--                    placeholder="Paste your Docker / Maven / deployment error here..."-->
+<!--                    rows="5"></textarea>-->
+<!--                    <button class="submit-btn debug-submit-btn" onclick="handleDebugSubmit()">-->
+<!--                        <span class="btn-text">🔍 Fix Error</span>-->
+<!--                        <span class="spinner hidden"></span>-->
+<!--                    </button>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Suggestion pills &ndash;&gt;-->
+<!--        <div class="suggestions">-->
+<!--            <span class="suggest-label">Try:</span>-->
+<!--            <button class="suggest-pill" onclick="fillSuggestion('repo','https://github.com/shivamp9381/chatterboxx')">💬 Analyze ChatterBoxx</button>-->
+<!--            <button class="suggest-pill" onclick="setInputMode('diagram')">🏗️ Architecture diagram</button>-->
+<!--            <button class="suggest-pill" onclick="setInputMode('apidocs')">📄 API documentation</button>-->
+<!--            <button class="suggest-pill" onclick="setInputMode('debug')">🐛 Fix deploy error</button>-->
+<!--        </div>-->
+
+<!--    </section>-->
+
+<!--    &lt;!&ndash; ── ANALYSIS RESULTS ── &ndash;&gt;-->
+<!--    <section class="results-section hidden" id="results">-->
+<!--        <div class="result-header">-->
+<!--            <div class="result-header-left">-->
+<!--                <div class="ai-avatar">⚙️</div>-->
+<!--                <div>-->
+<!--                    <div class="result-title">AI Analysis Complete</div>-->
+<!--                    <div class="result-subtitle">DevOpsPilot AI · just now</div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="result-header-right">-->
+<!--                <div class="stack-pill" id="stackBadge">Detected Stack</div>-->
+<!--                <button class="action-btn green" onclick="downloadZip()">📦 Download All</button>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        <div class="summary-card">-->
+<!--            <div class="summary-item">-->
+<!--                <span class="summary-label">Security Score</span>-->
+<!--                <span class="summary-value" id="security">—</span>-->
+<!--            </div>-->
+<!--            <div class="summary-divider"></div>-->
+<!--            <div class="summary-item">-->
+<!--                <span class="summary-label">Stack</span>-->
+<!--                <span class="summary-value" id="stackSummary">—</span>-->
+<!--            </div>-->
+<!--            <div class="summary-divider"></div>-->
+<!--            <div class="summary-item">-->
+<!--                <span class="summary-label">Assets Generated</span>-->
+<!--                <span class="summary-value">6 files</span>-->
+<!--            </div>-->
+<!--        </div>-->
+
+<!--        <div class="accordions" id="accordions">-->
+
+<!--            <div class="accordion" id="acc-readme">-->
+<!--                <button class="accordion-header" onclick="toggleAccordion('acc-readme')">-->
+<!--                    <span class="acc-icon">📘</span><span class="acc-title">README.md</span>-->
+<!--                    <span class="acc-badge">Markdown</span><span class="acc-arrow">›</span>-->
+<!--                </button>-->
+<!--                <div class="accordion-body">-->
+<!--                    <div class="code-toolbar">-->
+<!--                        <span class="code-lang">markdown</span>-->
+<!--                        <button class="copy-btn" onclick="copyCode('readme')">Copy</button>-->
+<!--                        <button class="copy-btn" onclick="downloadSingle('README.md','readme')">⬇ Download</button>-->
+<!--                    </div>-->
+<!--                    <pre class="code-block"><code id="readme"></code></pre>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            <div class="accordion" id="acc-dockerfile">-->
+<!--                <button class="accordion-header" onclick="toggleAccordion('acc-dockerfile')">-->
+<!--                    <span class="acc-icon">🐳</span><span class="acc-title">Dockerfile</span>-->
+<!--                    <span class="acc-badge">Docker</span><span class="acc-arrow">›</span>-->
+<!--                </button>-->
+<!--                <div class="accordion-body">-->
+<!--                    <div class="code-toolbar">-->
+<!--                        <span class="code-lang">dockerfile</span>-->
+<!--                        <button class="copy-btn" onclick="copyCode('dockerfile')">Copy</button>-->
+<!--                        <button class="copy-btn" onclick="downloadSingle('Dockerfile','dockerfile')">⬇ Download</button>-->
+<!--                    </div>-->
+<!--                    <pre class="code-block"><code id="dockerfile"></code></pre>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            <div class="accordion" id="acc-compose">-->
+<!--                <button class="accordion-header" onclick="toggleAccordion('acc-compose')">-->
+<!--                    <span class="acc-icon">📦</span><span class="acc-title">docker-compose.yml</span>-->
+<!--                    <span class="acc-badge">YAML</span><span class="acc-arrow">›</span>-->
+<!--                </button>-->
+<!--                <div class="accordion-body">-->
+<!--                    <div class="code-toolbar">-->
+<!--                        <span class="code-lang">yaml</span>-->
+<!--                        <button class="copy-btn" onclick="copyCode('compose')">Copy</button>-->
+<!--                        <button class="copy-btn" onclick="downloadSingle('docker-compose.yml','compose')">⬇ Download</button>-->
+<!--                    </div>-->
+<!--                    <pre class="code-block"><code id="compose"></code></pre>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            <div class="accordion" id="acc-env">-->
+<!--                <button class="accordion-header" onclick="toggleAccordion('acc-env')">-->
+<!--                    <span class="acc-icon">🔑</span><span class="acc-title">.env.example</span>-->
+<!--                    <span class="acc-badge">Config</span><span class="acc-arrow">›</span>-->
+<!--                </button>-->
+<!--                <div class="accordion-body">-->
+<!--                    <div class="code-toolbar">-->
+<!--                        <span class="code-lang">env</span>-->
+<!--                        <button class="copy-btn" onclick="copyCode('env')">Copy</button>-->
+<!--                        <button class="copy-btn" onclick="downloadSingle('.env.example','env')">⬇ Download</button>-->
+<!--                    </div>-->
+<!--                    <pre class="code-block"><code id="env"></code></pre>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            <div class="accordion" id="acc-githubActions">-->
+<!--                <button class="accordion-header" onclick="toggleAccordion('acc-githubActions')">-->
+<!--                    <span class="acc-icon">⚙️</span><span class="acc-title">GitHub Actions CI/CD</span>-->
+<!--                    <span class="acc-badge">YAML</span><span class="acc-arrow">›</span>-->
+<!--                </button>-->
+<!--                <div class="accordion-body">-->
+<!--                    <div class="code-toolbar">-->
+<!--                        <span class="code-lang">yaml</span>-->
+<!--                        <button class="copy-btn" onclick="copyCode('githubActions')">Copy</button>-->
+<!--                        <button class="copy-btn" onclick="downloadSingle('deploy.yml','githubActions')">⬇ Download</button>-->
+<!--                    </div>-->
+<!--                    <pre class="code-block"><code id="githubActions"></code></pre>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            <div class="accordion" id="acc-deploySteps">-->
+<!--                <button class="accordion-header" onclick="toggleAccordion('acc-deploySteps')">-->
+<!--                    <span class="acc-icon">🚀</span><span class="acc-title">Deploy Steps</span>-->
+<!--                    <span class="acc-badge">Guide</span><span class="acc-arrow">›</span>-->
+<!--                </button>-->
+<!--                <div class="accordion-body">-->
+<!--                    <pre class="code-block"><code id="deploySteps"></code></pre>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--            <div class="accordion" id="acc-repoExplanation">-->
+<!--                <button class="accordion-header" onclick="toggleAccordion('acc-repoExplanation')">-->
+<!--                    <span class="acc-icon">🧠</span><span class="acc-title">AI Explain My Repo</span>-->
+<!--                    <span class="acc-badge">AI</span><span class="acc-arrow">›</span>-->
+<!--                </button>-->
+<!--                <div class="accordion-body">-->
+<!--                    <div class="code-toolbar">-->
+<!--                        <span class="code-lang">markdown</span>-->
+<!--                        <button class="copy-btn" onclick="copyCode('repoExplanation')">Copy</button>-->
+<!--                        <button class="copy-btn" onclick="downloadSingle('repo-explanation.md','repoExplanation')">⬇ Download</button>-->
+<!--                    </div>-->
+<!--                    <pre class="code-block"><code id="repoExplanation"></code></pre>-->
+<!--                </div>-->
+<!--            </div>-->
+
+<!--        </div>-->
+<!--    </section>-->
+
+<!--    &lt;!&ndash; ── DEBUG RESULT ── &ndash;&gt;-->
+<!--    <section class="debug-result-section hidden" id="debugResultSection">-->
+<!--        <div class="result-header">-->
+<!--            <div class="result-header-left">-->
+<!--                <div class="ai-avatar">🐛</div>-->
+<!--                <div>-->
+<!--                    <div class="result-title">Debug Analysis</div>-->
+<!--                    <div class="result-subtitle">DevOpsPilot AI · just now</div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="debug-response-card">-->
+<!--            <pre id="debugOutput"></pre>-->
+<!--        </div>-->
+<!--    </section>-->
+
+<!--    &lt;!&ndash; ── DIAGRAM RESULT ── &ndash;&gt;-->
+<!--    <section class="diagram-result-section hidden" id="diagramResult">-->
+<!--        <div class="result-header">-->
+<!--            <div class="result-header-left">-->
+<!--                <div class="ai-avatar">🏗️</div>-->
+<!--                <div>-->
+<!--                    <div class="result-title">Architecture Diagram</div>-->
+<!--                    <div class="result-subtitle" id="diagramMeta">DevOpsPilot AI</div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="result-header-right">-->
+<!--                <button class="action-btn green" onclick="downloadDiagram()">⬇ SVG</button>-->
+<!--                <button class="action-btn" onclick="toggleDiagramSource()">‹/› Source</button>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="diagram-error-banner hidden" id="diagramError"></div>-->
+<!--        <div class="diagram-canvas-card">-->
+<!--            <div id="diagramContainer"></div>-->
+<!--        </div>-->
+<!--        <div class="diagram-source-panel hidden" id="diagramSourcePanel">-->
+<!--            <div class="code-toolbar">-->
+<!--                <span class="code-lang">mermaid</span>-->
+<!--                <button class="copy-btn" onclick="copyDiagramSource()">Copy</button>-->
+<!--            </div>-->
+<!--            <pre class="code-block"><code id="diagramSource"></code></pre>-->
+<!--        </div>-->
+<!--    </section>-->
+
+<!--    &lt;!&ndash; ── API DOCS RESULT ── &ndash;&gt;-->
+<!--    <section class="results-section hidden" id="apiDocsResult">-->
+<!--        <div class="result-header">-->
+<!--            <div class="result-header-left">-->
+<!--                <div class="ai-avatar">📄</div>-->
+<!--                <div>-->
+<!--                    <div class="result-title">API Documentation</div>-->
+<!--                    <div class="result-subtitle" id="apiDocsMeta">DevOpsPilot AI · just now</div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            <div class="result-header-right">-->
+<!--                <div class="stack-pill" id="apiDocsStackBadge">—</div>-->
+<!--                <button class="action-btn green" onclick="downloadApiDocs('markdown')">⬇ Markdown</button>-->
+<!--                <button class="action-btn" onclick="downloadApiDocs('json')">⬇ JSON</button>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="summary-card">-->
+<!--            <div class="summary-item">-->
+<!--                <span class="summary-label">Total Endpoints</span>-->
+<!--                <span class="summary-value" id="apiDocsEndpointCount">0</span>-->
+<!--            </div>-->
+<!--            <div class="summary-divider"></div>-->
+<!--            <div class="summary-item">-->
+<!--                <span class="summary-label">Project Type</span>-->
+<!--                <span class="summary-value" id="apiDocsProjectType">—</span>-->
+<!--            </div>-->
+<!--            <div class="summary-divider"></div>-->
+<!--            <div class="summary-item">-->
+<!--                <span class="summary-label">Base URL</span>-->
+<!--                <span class="summary-value" id="apiDocsBaseUrl">—</span>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        <div class="diagram-error-banner hidden" id="apiDocsWarnings"></div>-->
+<!--        <div class="accordions" id="apiDocsAccordions"></div>-->
+<!--        <div class="accordions" style="margin-top:8px;">-->
+<!--            <div class="accordion" id="acc-apiDocsMarkdown">-->
+<!--                <button class="accordion-header" onclick="toggleAccordion('acc-apiDocsMarkdown')">-->
+<!--                    <span class="acc-icon">📝</span><span class="acc-title">Full Markdown Documentation</span>-->
+<!--                    <span class="acc-badge">Markdown</span><span class="acc-arrow">›</span>-->
+<!--                </button>-->
+<!--                <div class="accordion-body">-->
+<!--                    <div class="code-toolbar">-->
+<!--                        <span class="code-lang">markdown</span>-->
+<!--                        <button class="copy-btn" onclick="copyApiDocsMarkdown()">Copy</button>-->
+<!--                        <button class="copy-btn" onclick="downloadApiDocs('markdown')">⬇ Download</button>-->
+<!--                    </div>-->
+<!--                    <pre class="code-block"><code id="apiDocsMarkdown"></code></pre>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--    </section>-->
+
+<!--</main>-->
+
+<!--<script>-->
+<!--    function toggleAccordion(id) {-->
+<!--      document.getElementById(id).classList.toggle("open");-->
+<!--    }-->
+<!--    function toggleDiagramSource() {-->
+<!--      document.getElementById("diagramSourcePanel").classList.toggle("hidden");-->
+<!--    }-->
+<!--    function copyDiagramSource() {-->
+<!--      navigator.clipboard.writeText(document.getElementById("diagramSource").textContent)-->
+<!--        .then(() => showToast("Copied!"));-->
+<!--    }-->
+<!--    function copyApiDocsMarkdown() {-->
+<!--      navigator.clipboard.writeText(document.getElementById("apiDocsMarkdown").textContent)-->
+<!--        .then(() => showToast("Copied!"));-->
+<!--    }-->
+<!--</script>-->
+<!--<script src="/js/auth.js"></script>-->
+<!--<script src="/js/chat.js"></script>-->
+<!--<script src="/js/app.js"></script>-->
+<!--</body>-->
+<!--</html>-->
+
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DevOpsPilot AI</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
-
-
-<!--        <meta charset="UTF-8" />-->
-<!--        <meta name="viewport" content="width=device-width, initial-scale=1.0" />-->
-<!--        <title>DevOpsPilot AI</title>-->
-<!--        <link rel="preconnect" href="https://fonts.googleapis.com" />-->
-<!--        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />-->
-<!--        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />-->
-<!--        <link rel="stylesheet" href="/css/style.css" />-->
-<!--        <link rel="icon" href="/favicon.ico" type="image/x-icon">-->
-
-<!--        <link rel="stylesheet" href="/css/sidebar.css">-->
-
-
-
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>DevOpsPilot AI — DevOps Asset Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="/css/style.css"/>
 </head>
 <body>
 
-<!-- ═══════════════════════════════════════════
-     SIDEBAR  (single sidebar — tools + history)
-════════════════════════════════════════════ -->
-<aside class="sidebar" id="sidebar">
+<!-- ═══════════════════════════════════════════════════
+     MAIN LAYOUT (sidebar injected by sidebar.js)
+════════════════════════════════════════════════════ -->
 
-    <!-- Brand -->
-    <div class="sidebar-header">
-        <div class="sidebar-logo">
-            <div class="logo-icon">⚙️</div>
-            <span class="logo-text">DevOpsPilot</span>
-        </div>
-        <button class="sidebar-close" id="sidebarClose" onclick="closeSidebar()">✕</button>
-    </div>
-
-    <!-- New Analysis -->
-    <button class="new-analysis-btn" onclick="startNewAnalysis()">
-        <span class="btn-plus">+</span>
-        New Analysis
-    </button>
-
-    <!-- Tools nav -->
-    <nav class="sidebar-nav">
-        <div class="nav-label">Tools</div>
-        <a class="nav-item active" data-tab="repo" onclick="switchTab('repo')">
-            <span class="nav-icon">🔗</span> GitHub URL
-        </a>
-        <a class="nav-item" data-tab="upload" onclick="switchTab('upload')">
-            <span class="nav-icon">📦</span> Upload ZIP
-        </a>
-        <a class="nav-item" data-tab="diagram" onclick="switchTab('diagram')">
-            <span class="nav-icon">🏗️</span> Architecture
-        </a>
-        <a class="nav-item" data-tab="apidocs" onclick="switchTab('apidocs')">
-            <span class="nav-icon">📄</span> API Docs
-        </a>
-        <a class="nav-item" data-tab="debug" onclick="switchTab('debug')">
-            <span class="nav-icon">🐛</span> Debug Error
-        </a>
-    </nav>
-
-    <!-- ═══ CHAT HISTORY SECTION ═══ -->
-    <div class="history-section">
-
-        <!-- Section header -->
-        <div class="history-header">
-            <span class="nav-label" style="padding:0;margin:0;">History</span>
-
-            <!-- Auth controls — shown based on login state -->
-            <div id="historyAuthControls">
-                <!-- Filled by JS -->
-            </div>
-        </div>
-
-        <!-- Auth prompt (logged-out) -->
-        <div id="historyAuthPrompt" class="history-auth-prompt hidden">
-            <span class="history-auth-text">Sign in to save history</span>
-            <div class="history-auth-btns">
-                <a href="/login.html" class="auth-small-btn">Sign in</a>
-                <a href="/signup.html" class="auth-small-btn auth-small-btn--outline">Sign up</a>
-            </div>
-        </div>
-
-        <!-- Conversation list (logged-in) -->
-        <div id="historyList" class="history-list hidden">
-            <div id="historyItems" class="history-items">
-                <!-- Rendered by JS -->
-            </div>
-        </div>
-
-    </div><!-- /history-section -->
-
-    <!-- Sidebar footer -->
-    <div class="sidebar-footer">
-        <div id="sidebarUserInfo" class="sidebar-user-info hidden">
-            <div class="user-avatar" id="userAvatar">U</div>
-            <div class="user-details">
-                <div class="user-name" id="sidebarUserName">User</div>
-                <div class="user-email" id="sidebarUserEmail"></div>
-            </div>
-            <button class="logout-icon-btn" id="logoutBtn" title="Sign out" onclick="handleLogout()">⏻</button>
-        </div>
-
-        <div class="sidebar-footer-bottom">
-            <div class="sidebar-footer-text">Built with ❤️ + AI</div>
-            <button class="theme-toggle-btn" onclick="toggleTheme()">
-                <span id="themeIcon">🌙</span>
-            </button>
-        </div>
-    </div>
-
-</aside>
-
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-
-<!-- ═══════════════════════════════════════════
-     MAIN CONTENT
-════════════════════════════════════════════ -->
-<main class="main" id="main">
+<div class="main" id="mainContent">
 
     <!-- Mobile topbar -->
     <div class="mobile-topbar">
-        <button class="hamburger" onclick="openSidebar()">☰</button>
-        <span class="mobile-brand">⚙️ DevOpsPilot AI</span>
+        <button class="hamburger" id="hamburgerBtn" onclick="Sidebar.open()">☰</button>
+        <span class="mobile-brand">🚀 DevOpsPilot AI</span>
         <button class="theme-toggle-btn-mobile" onclick="toggleTheme()">
             <span id="themeIconMobile">🌙</span>
         </button>
     </div>
 
-    <!-- ── HERO ── -->
+    <!-- ═══════ HERO ═══════ -->
     <section class="hero" id="heroSection">
-
         <div class="hero-badge">
             <span class="hero-badge-dot"></span>
             AI-Powered DevOps Automation
         </div>
-
         <h1 class="hero-title">
-            Turn any repo into<br/>
-            <span class="hero-gradient">production-ready DevOps</span>
+            Generate <span class="hero-gradient">Production-Ready</span><br/>DevOps Assets Instantly
         </h1>
-
         <p class="hero-subtitle">
-            Generate Dockerfiles, CI/CD pipelines, architecture diagrams,<br class="hide-mobile"/>
-            API documentation, security audits and deployment guides — instantly.
+            Paste a GitHub URL or upload a ZIP. Get Dockerfile, docker-compose, CI/CD pipelines,<br class="hide-mobile"/>
+            architecture diagrams, API docs, and deployment guides — powered by Groq AI.
         </p>
+    </section>
 
-        <!-- INPUT PANEL -->
-        <div class="input-panel" id="inputPanel">
+    <!-- ═══════ INPUT PANEL ═══════ -->
+    <div class="input-panel" style="width:100%;max-width:760px;">
 
-            <div class="input-tabs">
-                <button class="input-tab active" data-mode="repo"    onclick="setInputMode('repo')">🔗 GitHub URL</button>
-                <button class="input-tab"        data-mode="upload"  onclick="setInputMode('upload')">📦 ZIP File</button>
-                <button class="input-tab"        data-mode="diagram" onclick="setInputMode('diagram')">🏗️ Architecture</button>
-                <button class="input-tab"        data-mode="apidocs" onclick="setInputMode('apidocs')">📄 API Docs</button>
-                <button class="input-tab"        data-mode="debug"   onclick="setInputMode('debug')">🐛 Debug</button>
-            </div>
+        <!-- Tabs -->
+        <div class="input-tabs">
+            <button class="input-tab active" data-mode="repo"    onclick="setInputMode('repo')">🔗 GitHub URL</button>
+            <button class="input-tab"        data-mode="upload"  onclick="setInputMode('upload')">📁 ZIP Upload</button>
+            <button class="input-tab"        data-mode="diagram" onclick="setInputMode('diagram')">🗺️ Architecture</button>
+            <button class="input-tab"        data-mode="apidocs" onclick="setInputMode('apidocs')">📄 API Docs</button>
+            <button class="input-tab"        data-mode="debug"   onclick="setInputMode('debug')">🐛 Debug</button>
+        </div>
 
-            <div class="input-mode active" id="mode-repo">
-                <form id="repoForm" onsubmit="handleRepoSubmit(event)">
-                    <div class="input-row">
-                        <input type="text" id="repoUrl" class="main-input"
-                               placeholder="https://github.com/username/repository" required />
-                        <button type="submit" id="repoBtn" class="submit-btn">
-                            <span class="btn-text">Analyze</span>
-                            <span class="spinner hidden"></span>
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="input-mode" id="mode-upload">
-                <form id="uploadForm" onsubmit="handleUploadSubmit(event)">
-                    <div class="input-row">
-                        <label class="file-label" id="fileLabel">
-                            <input type="file" id="zipFile" accept=".zip" required onchange="updateFileLabel(this)" />
-                            <span class="file-label-text">📁 Choose ZIP file...</span>
-                        </label>
-                        <button type="submit" id="uploadBtn" class="submit-btn">
-                            <span class="btn-text">Analyze</span>
-                            <span class="spinner hidden"></span>
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="input-mode" id="mode-diagram">
-                <form id="diagramForm" onsubmit="handleDiagramSubmit(event)">
-                    <div class="input-row">
-                        <input type="text" id="diagramRepoUrl" class="main-input"
-                               placeholder="https://github.com/username/repository" required />
-                        <button type="submit" id="diagramBtn" class="submit-btn">
-                            <span class="btn-text">Generate</span>
-                            <span class="spinner hidden"></span>
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="input-mode" id="mode-apidocs">
-                <form id="apiDocsForm" onsubmit="handleApiDocsSubmit(event)">
-                    <div class="input-row">
-                        <input type="text" id="apiDocsRepoUrl" class="main-input"
-                               placeholder="https://github.com/username/repository" required />
-                        <button type="submit" id="apiDocsBtn" class="submit-btn">
-                            <span class="btn-text">Generate Docs</span>
-                            <span class="spinner hidden"></span>
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <div class="input-mode" id="mode-debug">
-                <div class="debug-input-wrap">
-          <textarea id="errorText" class="debug-textarea"
-                    placeholder="Paste your Docker / Maven / deployment error here..."
-                    rows="5"></textarea>
-                    <button class="submit-btn debug-submit-btn" onclick="handleDebugSubmit()">
-                        <span class="btn-text">🔍 Fix Error</span>
+        <!-- Mode: Repo URL -->
+        <div class="input-mode active" id="mode-repo">
+            <form onsubmit="handleRepoSubmit(event)">
+                <div class="input-row">
+                    <input class="main-input" id="repoUrl" type="url"
+                           placeholder="https://github.com/owner/repo"
+                           autocomplete="off" spellcheck="false"/>
+                    <button class="submit-btn" id="repoBtn" type="submit">
+                        <span class="btn-text">Analyze</span>
                         <span class="spinner hidden"></span>
                     </button>
                 </div>
+            </form>
+        </div>
+
+        <!-- Mode: ZIP Upload -->
+        <div class="input-mode" id="mode-upload">
+            <form onsubmit="handleUploadSubmit(event)">
+                <div class="input-row">
+                    <label class="file-label">
+                        <input type="file" id="zipFile" accept=".zip" onchange="updateFileLabel(this)"/>
+                        <span class="file-label-text">📂 Choose ZIP file…</span>
+                    </label>
+                    <button class="submit-btn" id="uploadBtn" type="submit">
+                        <span class="btn-text">Analyze</span>
+                        <span class="spinner hidden"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Mode: Architecture Diagram -->
+        <div class="input-mode" id="mode-diagram">
+            <form onsubmit="handleDiagramSubmit(event)">
+                <div class="input-row">
+                    <input class="main-input" id="diagramRepoUrl" type="url"
+                           placeholder="https://github.com/owner/repo"
+                           autocomplete="off" spellcheck="false"/>
+                    <button class="submit-btn" id="diagramBtn" type="submit">
+                        <span class="btn-text">Generate</span>
+                        <span class="spinner hidden"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Mode: API Docs -->
+        <div class="input-mode" id="mode-apidocs">
+            <form onsubmit="handleApiDocsSubmit(event)">
+                <div class="input-row">
+                    <input class="main-input" id="apiDocsRepoUrl" type="url"
+                           placeholder="https://github.com/owner/repo"
+                           autocomplete="off" spellcheck="false"/>
+                    <button class="submit-btn" id="apiDocsBtn" type="submit">
+                        <span class="btn-text">Scan Endpoints</span>
+                        <span class="spinner hidden"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Mode: Debug -->
+        <div class="input-mode" id="mode-debug">
+            <div class="debug-input-wrap">
+        <textarea class="debug-textarea" id="errorText"
+                  placeholder="Paste your error, stack trace, or build failure here…"
+                  rows="5"></textarea>
+                <button class="submit-btn debug-submit-btn" onclick="handleDebugSubmit()">
+                    <span class="btn-text">🐛 Debug Error</span>
+                    <span class="spinner hidden"></span>
+                </button>
             </div>
-
         </div>
 
-        <!-- Suggestion pills -->
-        <div class="suggestions">
-            <span class="suggest-label">Try:</span>
-            <button class="suggest-pill" onclick="fillSuggestion('repo','https://github.com/shivamp9381/chatterboxx')">💬 Analyze ChatterBoxx</button>
-            <button class="suggest-pill" onclick="setInputMode('diagram')">🏗️ Architecture diagram</button>
-            <button class="suggest-pill" onclick="setInputMode('apidocs')">📄 API documentation</button>
-            <button class="suggest-pill" onclick="setInputMode('debug')">🐛 Fix deploy error</button>
-        </div>
+    </div><!-- /input-panel -->
 
-    </section>
+    <!-- Quick suggestions -->
+    <div class="suggestions" style="width:100%;max-width:760px;margin-bottom:40px;">
+        <span class="suggest-label">Try:</span>
+        <button class="suggest-pill" onclick="fillSuggestion('repo','https://github.com/spring-projects/spring-petclinic')">Spring PetClinic</button>
+        <button class="suggest-pill" onclick="fillSuggestion('repo','https://github.com/vercel/next.js')">Next.js</button>
+        <button class="suggest-pill" onclick="fillSuggestion('diagram','https://github.com/spring-projects/spring-petclinic')">Architecture Diagram</button>
+        <button class="suggest-pill" onclick="fillSuggestion('apidocs','https://github.com/spring-projects/spring-petclinic')">API Docs</button>
+    </div>
 
-    <!-- ── ANALYSIS RESULTS ── -->
-    <section class="results-section hidden" id="results">
+    <!-- ═══════ ANALYSIS RESULTS ═══════ -->
+    <section class="results-section hidden" id="results" style="max-width:800px;width:100%;">
+
         <div class="result-header">
             <div class="result-header-left">
-                <div class="ai-avatar">⚙️</div>
+                <div class="ai-avatar">🤖</div>
                 <div>
-                    <div class="result-title">AI Analysis Complete</div>
-                    <div class="result-subtitle">DevOpsPilot AI · just now</div>
+                    <div class="result-title">Analysis Complete</div>
+                    <div class="result-subtitle">DevOpsPilot AI · Groq Llama 3</div>
                 </div>
             </div>
             <div class="result-header-right">
-                <div class="stack-pill" id="stackBadge">Detected Stack</div>
-                <button class="action-btn green" onclick="downloadZip()">📦 Download All</button>
+                <span class="stack-pill" id="stackBadge">—</span>
+                <button class="action-btn" onclick="downloadZip()">⬇️ Download All</button>
             </div>
         </div>
 
+        <!-- Summary card -->
         <div class="summary-card">
-            <div class="summary-item">
-                <span class="summary-label">Security Score</span>
-                <span class="summary-value" id="security">—</span>
-            </div>
-            <div class="summary-divider"></div>
             <div class="summary-item">
                 <span class="summary-label">Stack</span>
                 <span class="summary-value" id="stackSummary">—</span>
             </div>
             <div class="summary-divider"></div>
             <div class="summary-item">
-                <span class="summary-label">Assets Generated</span>
+                <span class="summary-label">Security</span>
+                <span class="summary-value" id="security">—</span>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-item">
+                <span class="summary-label">Assets</span>
                 <span class="summary-value">6 files</span>
             </div>
         </div>
 
+        <!-- Accordions -->
         <div class="accordions" id="accordions">
 
-            <div class="accordion" id="acc-readme">
-                <button class="accordion-header" onclick="toggleAccordion('acc-readme')">
-                    <span class="acc-icon">📘</span><span class="acc-title">README.md</span>
-                    <span class="acc-badge">Markdown</span><span class="acc-arrow">›</span>
-                </button>
-                <div class="accordion-body">
-                    <div class="code-toolbar">
-                        <span class="code-lang">markdown</span>
-                        <button class="copy-btn" onclick="copyCode('readme')">Copy</button>
-                        <button class="copy-btn" onclick="downloadSingle('README.md','readme')">⬇ Download</button>
-                    </div>
-                    <pre class="code-block"><code id="readme"></code></pre>
-                </div>
-            </div>
-
-            <div class="accordion" id="acc-dockerfile">
-                <button class="accordion-header" onclick="toggleAccordion('acc-dockerfile')">
-                    <span class="acc-icon">🐳</span><span class="acc-title">Dockerfile</span>
-                    <span class="acc-badge">Docker</span><span class="acc-arrow">›</span>
-                </button>
-                <div class="accordion-body">
-                    <div class="code-toolbar">
-                        <span class="code-lang">dockerfile</span>
-                        <button class="copy-btn" onclick="copyCode('dockerfile')">Copy</button>
-                        <button class="copy-btn" onclick="downloadSingle('Dockerfile','dockerfile')">⬇ Download</button>
-                    </div>
-                    <pre class="code-block"><code id="dockerfile"></code></pre>
-                </div>
-            </div>
-
-            <div class="accordion" id="acc-compose">
-                <button class="accordion-header" onclick="toggleAccordion('acc-compose')">
-                    <span class="acc-icon">📦</span><span class="acc-title">docker-compose.yml</span>
-                    <span class="acc-badge">YAML</span><span class="acc-arrow">›</span>
-                </button>
-                <div class="accordion-body">
-                    <div class="code-toolbar">
-                        <span class="code-lang">yaml</span>
-                        <button class="copy-btn" onclick="copyCode('compose')">Copy</button>
-                        <button class="copy-btn" onclick="downloadSingle('docker-compose.yml','compose')">⬇ Download</button>
-                    </div>
-                    <pre class="code-block"><code id="compose"></code></pre>
-                </div>
-            </div>
-
-            <div class="accordion" id="acc-env">
-                <button class="accordion-header" onclick="toggleAccordion('acc-env')">
-                    <span class="acc-icon">🔑</span><span class="acc-title">.env.example</span>
-                    <span class="acc-badge">Config</span><span class="acc-arrow">›</span>
-                </button>
-                <div class="accordion-body">
-                    <div class="code-toolbar">
-                        <span class="code-lang">env</span>
-                        <button class="copy-btn" onclick="copyCode('env')">Copy</button>
-                        <button class="copy-btn" onclick="downloadSingle('.env.example','env')">⬇ Download</button>
-                    </div>
-                    <pre class="code-block"><code id="env"></code></pre>
-                </div>
-            </div>
-
-            <div class="accordion" id="acc-githubActions">
-                <button class="accordion-header" onclick="toggleAccordion('acc-githubActions')">
-                    <span class="acc-icon">⚙️</span><span class="acc-title">GitHub Actions CI/CD</span>
-                    <span class="acc-badge">YAML</span><span class="acc-arrow">›</span>
-                </button>
-                <div class="accordion-body">
-                    <div class="code-toolbar">
-                        <span class="code-lang">yaml</span>
-                        <button class="copy-btn" onclick="copyCode('githubActions')">Copy</button>
-                        <button class="copy-btn" onclick="downloadSingle('deploy.yml','githubActions')">⬇ Download</button>
-                    </div>
-                    <pre class="code-block"><code id="githubActions"></code></pre>
-                </div>
-            </div>
-
-            <div class="accordion" id="acc-deploySteps">
-                <button class="accordion-header" onclick="toggleAccordion('acc-deploySteps')">
-                    <span class="acc-icon">🚀</span><span class="acc-title">Deploy Steps</span>
-                    <span class="acc-badge">Guide</span><span class="acc-arrow">›</span>
-                </button>
-                <div class="accordion-body">
-                    <pre class="code-block"><code id="deploySteps"></code></pre>
-                </div>
-            </div>
-
-            <div class="accordion" id="acc-repoExplanation">
-                <button class="accordion-header" onclick="toggleAccordion('acc-repoExplanation')">
-                    <span class="acc-icon">🧠</span><span class="acc-title">AI Explain My Repo</span>
-                    <span class="acc-badge">AI</span><span class="acc-arrow">›</span>
+            <div class="accordion open" id="acc-explanation">
+                <button class="accordion-header" onclick="toggleAccordion('acc-explanation')">
+                    <span class="acc-icon">📖</span>
+                    <span class="acc-title">Repository Explanation</span>
+                    <span class="acc-badge">AI</span>
+                    <span class="acc-arrow">›</span>
                 </button>
                 <div class="accordion-body">
                     <div class="code-toolbar">
                         <span class="code-lang">markdown</span>
                         <button class="copy-btn" onclick="copyCode('repoExplanation')">Copy</button>
-                        <button class="copy-btn" onclick="downloadSingle('repo-explanation.md','repoExplanation')">⬇ Download</button>
+                        <button class="action-btn" onclick="downloadSingle('repo-explanation.md','repoExplanation')">Download</button>
                     </div>
-                    <pre class="code-block"><code id="repoExplanation"></code></pre>
+                    <pre class="code-block" id="repoExplanation"></pre>
                 </div>
             </div>
 
-        </div>
+            <div class="accordion" id="acc-dockerfile">
+                <button class="accordion-header" onclick="toggleAccordion('acc-dockerfile')">
+                    <span class="acc-icon">🐳</span>
+                    <span class="acc-title">Dockerfile</span>
+                    <span class="acc-badge">Docker</span>
+                    <span class="acc-arrow">›</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="code-toolbar">
+                        <span class="code-lang">dockerfile</span>
+                        <button class="copy-btn" onclick="copyCode('dockerfile')">Copy</button>
+                        <button class="action-btn" onclick="downloadSingle('Dockerfile','dockerfile')">Download</button>
+                    </div>
+                    <pre class="code-block" id="dockerfile"></pre>
+                </div>
+            </div>
+
+            <div class="accordion" id="acc-compose">
+                <button class="accordion-header" onclick="toggleAccordion('acc-compose')">
+                    <span class="acc-icon">🔧</span>
+                    <span class="acc-title">docker-compose.yml</span>
+                    <span class="acc-badge">Compose</span>
+                    <span class="acc-arrow">›</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="code-toolbar">
+                        <span class="code-lang">yaml</span>
+                        <button class="copy-btn" onclick="copyCode('compose')">Copy</button>
+                        <button class="action-btn" onclick="downloadSingle('docker-compose.yml','compose')">Download</button>
+                    </div>
+                    <pre class="code-block" id="compose"></pre>
+                </div>
+            </div>
+
+            <div class="accordion" id="acc-env">
+                <button class="accordion-header" onclick="toggleAccordion('acc-env')">
+                    <span class="acc-icon">🔑</span>
+                    <span class="acc-title">.env.example</span>
+                    <span class="acc-badge">Config</span>
+                    <span class="acc-arrow">›</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="code-toolbar">
+                        <span class="code-lang">env</span>
+                        <button class="copy-btn" onclick="copyCode('env')">Copy</button>
+                        <button class="action-btn" onclick="downloadSingle('.env.example','env')">Download</button>
+                    </div>
+                    <pre class="code-block" id="env"></pre>
+                </div>
+            </div>
+
+            <div class="accordion" id="acc-cicd">
+                <button class="accordion-header" onclick="toggleAccordion('acc-cicd')">
+                    <span class="acc-icon">⚙️</span>
+                    <span class="acc-title">GitHub Actions CI/CD</span>
+                    <span class="acc-badge">CI/CD</span>
+                    <span class="acc-arrow">›</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="code-toolbar">
+                        <span class="code-lang">yaml</span>
+                        <button class="copy-btn" onclick="copyCode('githubActions')">Copy</button>
+                        <button class="action-btn" onclick="downloadSingle('deploy.yml','githubActions')">Download</button>
+                    </div>
+                    <pre class="code-block" id="githubActions"></pre>
+                </div>
+            </div>
+
+            <div class="accordion" id="acc-deploy">
+                <button class="accordion-header" onclick="toggleAccordion('acc-deploy')">
+                    <span class="acc-icon">🚀</span>
+                    <span class="acc-title">Deployment Steps</span>
+                    <span class="acc-badge">Guide</span>
+                    <span class="acc-arrow">›</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="code-toolbar">
+                        <span class="code-lang">markdown</span>
+                        <button class="copy-btn" onclick="copyCode('deploySteps')">Copy</button>
+                        <button class="action-btn" onclick="downloadSingle('deploy-steps.md','deploySteps')">Download</button>
+                    </div>
+                    <pre class="code-block" id="deploySteps"></pre>
+                </div>
+            </div>
+
+            <div class="accordion" id="acc-readme">
+                <button class="accordion-header" onclick="toggleAccordion('acc-readme')">
+                    <span class="acc-icon">📄</span>
+                    <span class="acc-title">README.md</span>
+                    <span class="acc-badge">Docs</span>
+                    <span class="acc-arrow">›</span>
+                </button>
+                <div class="accordion-body">
+                    <div class="code-toolbar">
+                        <span class="code-lang">markdown</span>
+                        <button class="copy-btn" onclick="copyCode('readme')">Copy</button>
+                        <button class="action-btn" onclick="downloadSingle('README.md','readme')">Download</button>
+                    </div>
+                    <pre class="code-block" id="readme"></pre>
+                </div>
+            </div>
+
+        </div><!-- /accordions -->
     </section>
 
-    <!-- ── DEBUG RESULT ── -->
-    <section class="debug-result-section hidden" id="debugResultSection">
+    <!-- ═══════ DEBUG RESULT ═══════ -->
+    <section class="debug-result-section hidden" id="debugResultSection" style="max-width:800px;width:100%;">
         <div class="result-header">
             <div class="result-header-left">
                 <div class="ai-avatar">🐛</div>
                 <div>
                     <div class="result-title">Debug Analysis</div>
-                    <div class="result-subtitle">DevOpsPilot AI · just now</div>
+                    <div class="result-subtitle">DevOpsPilot AI · Error Debugger</div>
                 </div>
             </div>
         </div>
@@ -937,53 +1366,60 @@
         </div>
     </section>
 
-    <!-- ── DIAGRAM RESULT ── -->
-    <section class="diagram-result-section hidden" id="diagramResult">
+    <!-- ═══════ DIAGRAM RESULT ═══════ -->
+    <section class="diagram-result-section hidden" id="diagramResult" style="max-width:800px;width:100%;">
         <div class="result-header">
             <div class="result-header-left">
-                <div class="ai-avatar">🏗️</div>
+                <div class="ai-avatar">🗺️</div>
                 <div>
                     <div class="result-title">Architecture Diagram</div>
                     <div class="result-subtitle" id="diagramMeta">DevOpsPilot AI</div>
                 </div>
             </div>
             <div class="result-header-right">
-                <button class="action-btn green" onclick="downloadDiagram()">⬇ SVG</button>
-                <button class="action-btn" onclick="toggleDiagramSource()">‹/› Source</button>
+                <button class="action-btn" onclick="downloadDiagram()">⬇️ SVG</button>
             </div>
         </div>
-        <div class="diagram-error-banner hidden" id="diagramError"></div>
+        <div id="diagramError" class="diagram-error-banner hidden"></div>
         <div class="diagram-canvas-card">
             <div id="diagramContainer"></div>
         </div>
-        <div class="diagram-source-panel hidden" id="diagramSourcePanel">
-            <div class="code-toolbar">
-                <span class="code-lang">mermaid</span>
-                <button class="copy-btn" onclick="copyDiagramSource()">Copy</button>
+        <div class="diagram-source-panel accordion" id="acc-diagram-source">
+            <button class="accordion-header" onclick="toggleAccordion('acc-diagram-source')">
+                <span class="acc-icon">📝</span>
+                <span class="acc-title">Mermaid Source</span>
+                <span class="acc-arrow">›</span>
+            </button>
+            <div class="accordion-body">
+                <div class="code-toolbar">
+                    <span class="code-lang">mermaid</span>
+                    <button class="copy-btn" onclick="copyCode('diagramSource')">Copy</button>
+                </div>
+                <pre class="code-block" id="diagramSource"></pre>
             </div>
-            <pre class="code-block"><code id="diagramSource"></code></pre>
         </div>
     </section>
 
-    <!-- ── API DOCS RESULT ── -->
-    <section class="results-section hidden" id="apiDocsResult">
+    <!-- ═══════ API DOCS RESULT ═══════ -->
+    <section class="results-section hidden" id="apiDocsResult" style="max-width:800px;width:100%;">
         <div class="result-header">
             <div class="result-header-left">
                 <div class="ai-avatar">📄</div>
                 <div>
                     <div class="result-title">API Documentation</div>
-                    <div class="result-subtitle" id="apiDocsMeta">DevOpsPilot AI · just now</div>
+                    <div class="result-subtitle" id="apiDocsMeta">DevOpsPilot AI</div>
                 </div>
             </div>
             <div class="result-header-right">
-                <div class="stack-pill" id="apiDocsStackBadge">—</div>
-                <button class="action-btn green" onclick="downloadApiDocs('markdown')">⬇ Markdown</button>
-                <button class="action-btn" onclick="downloadApiDocs('json')">⬇ JSON</button>
+                <span class="stack-pill" id="apiDocsStackBadge">—</span>
+                <button class="action-btn" onclick="downloadApiDocs('markdown')">⬇️ Markdown</button>
+                <button class="action-btn" onclick="downloadApiDocs('json')">⬇️ OpenAPI JSON</button>
             </div>
         </div>
+
         <div class="summary-card">
             <div class="summary-item">
-                <span class="summary-label">Total Endpoints</span>
+                <span class="summary-label">Endpoints</span>
                 <span class="summary-value" id="apiDocsEndpointCount">0</span>
             </div>
             <div class="summary-divider"></div>
@@ -997,46 +1433,35 @@
                 <span class="summary-value" id="apiDocsBaseUrl">—</span>
             </div>
         </div>
-        <div class="diagram-error-banner hidden" id="apiDocsWarnings"></div>
+
+        <div id="apiDocsWarnings" class="diagram-error-banner hidden"></div>
+
         <div class="accordions" id="apiDocsAccordions"></div>
-        <div class="accordions" style="margin-top:8px;">
-            <div class="accordion" id="acc-apiDocsMarkdown">
-                <button class="accordion-header" onclick="toggleAccordion('acc-apiDocsMarkdown')">
-                    <span class="acc-icon">📝</span><span class="acc-title">Full Markdown Documentation</span>
-                    <span class="acc-badge">Markdown</span><span class="acc-arrow">›</span>
-                </button>
-                <div class="accordion-body">
-                    <div class="code-toolbar">
-                        <span class="code-lang">markdown</span>
-                        <button class="copy-btn" onclick="copyApiDocsMarkdown()">Copy</button>
-                        <button class="copy-btn" onclick="downloadApiDocs('markdown')">⬇ Download</button>
-                    </div>
-                    <pre class="code-block"><code id="apiDocsMarkdown"></code></pre>
+
+        <div class="accordion" id="acc-apidocs-markdown" style="margin-top:8px;">
+            <button class="accordion-header" onclick="toggleAccordion('acc-apidocs-markdown')">
+                <span class="acc-icon">📝</span>
+                <span class="acc-title">Raw Markdown</span>
+                <span class="acc-arrow">›</span>
+            </button>
+            <div class="accordion-body">
+                <div class="code-toolbar">
+                    <span class="code-lang">markdown</span>
+                    <button class="copy-btn" onclick="copyCode('apiDocsMarkdown')">Copy</button>
                 </div>
+                <pre class="code-block" id="apiDocsMarkdown"></pre>
             </div>
         </div>
+
     </section>
 
-</main>
+</div><!-- /main -->
 
-<script>
-    function toggleAccordion(id) {
-      document.getElementById(id).classList.toggle("open");
-    }
-    function toggleDiagramSource() {
-      document.getElementById("diagramSourcePanel").classList.toggle("hidden");
-    }
-    function copyDiagramSource() {
-      navigator.clipboard.writeText(document.getElementById("diagramSource").textContent)
-        .then(() => showToast("Copied!"));
-    }
-    function copyApiDocsMarkdown() {
-      navigator.clipboard.writeText(document.getElementById("apiDocsMarkdown").textContent)
-        .then(() => showToast("Copied!"));
-    }
-</script>
+<!-- Scripts — ORDER MATTERS -->
 <script src="/js/auth.js"></script>
 <script src="/js/chat.js"></script>
+<script src="/js/sidebar.js"></script>
 <script src="/js/app.js"></script>
+
 </body>
 </html>
